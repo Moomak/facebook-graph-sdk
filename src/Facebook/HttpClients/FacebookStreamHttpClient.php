@@ -58,7 +58,7 @@ class FacebookStreamHttpClient implements FacebookHttpClientInterface
                 'verify_peer' => true,
                 'verify_peer_name' => true,
                 'allow_self_signed' => true, // All root certificates are self-signed
-                'cafile' => __DIR__ . '/certs/DigiCertHighAssuranceEVRootCA.pem',
+                // No CA file: trust the system CA bundle, not a pinned root (ST-3521).
             ],
         ];
 

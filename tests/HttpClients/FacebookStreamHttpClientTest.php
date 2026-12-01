@@ -81,11 +81,8 @@ class FacebookStreamHttpClientTest extends AbstractTestHttpClient
                     'allow_self_signed' => true,
                 ]);
 
-                if (count($caInfo) !== 1) {
-                    return false;
-                }
-
-                if (1 !== preg_match('/.+\/certs\/DigiCertHighAssuranceEVRootCA\.pem$/', $caInfo['cafile'])) {
+                // No 'cafile' or 'capath': the stream trusts the system CA bundle.
+                if (count($caInfo) !== 0 || isset($arg['ssl']['capath'])) {
                     return false;
                 }
 

@@ -102,7 +102,7 @@ class FacebookCurlHttpClient implements FacebookHttpClientInterface
             CURLOPT_HEADER => true, // Enable header processing
             CURLOPT_SSL_VERIFYHOST => 2,
             CURLOPT_SSL_VERIFYPEER => true,
-            CURLOPT_CAINFO => __DIR__ . '/certs/DigiCertHighAssuranceEVRootCA.pem',
+            // No CA file: trust the system CA bundle, not a pinned root (ST-3521).
         ];
 
         if ($method !== "GET") {

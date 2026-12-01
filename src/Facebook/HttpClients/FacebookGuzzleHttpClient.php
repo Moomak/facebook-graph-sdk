@@ -56,7 +56,7 @@ class FacebookGuzzleHttpClient implements FacebookHttpClientInterface
             'body' => $body,
             'timeout' => $timeOut,
             'connect_timeout' => 10,
-            'verify' => __DIR__ . '/certs/DigiCertHighAssuranceEVRootCA.pem',
+            'verify' => true, // trust the system CA bundle, not a pinned root (ST-3521)
         ];
         $request = $this->guzzleClient->createRequest($method, $url, $options);
 

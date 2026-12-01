@@ -77,11 +77,8 @@ class FacebookCurlHttpClientTest extends AbstractTestHttpClient
                     CURLOPT_SSL_VERIFYPEER => true,
                 ]);
 
-                if (count($caInfo) !== 1) {
-                    return false;
-                }
-
-                if (1 !== preg_match('/.+\/certs\/DigiCertHighAssuranceEVRootCA\.pem$/', $caInfo[CURLOPT_CAINFO])) {
+                // No pinned CA file or directory: curl trusts the system CA bundle.
+                if (count($caInfo) !== 0 || isset($arg[CURLOPT_CAINFO]) || isset($arg[CURLOPT_CAPATH])) {
                     return false;
                 }
 
@@ -121,11 +118,8 @@ class FacebookCurlHttpClientTest extends AbstractTestHttpClient
                     CURLOPT_POSTFIELDS => 'baz=bar',
                 ]);
 
-                if (count($caInfo) !== 1) {
-                    return false;
-                }
-
-                if (1 !== preg_match('/.+\/certs\/DigiCertHighAssuranceEVRootCA\.pem$/', $caInfo[CURLOPT_CAINFO])) {
+                // No pinned CA file or directory: curl trusts the system CA bundle.
+                if (count($caInfo) !== 0 || isset($arg[CURLOPT_CAINFO]) || isset($arg[CURLOPT_CAPATH])) {
                     return false;
                 }
 

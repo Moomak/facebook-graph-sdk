@@ -70,13 +70,11 @@ class FacebookGuzzleHttpClientTest extends AbstractTestHttpClient
                     'body' => 'foo_body',
                     'timeout' => 123,
                     'connect_timeout' => 10,
+                    'verify' => true,
                 ]);
 
-                if (count($caInfo) !== 1) {
-                    return false;
-                }
-
-                if (1 !== preg_match('/.+\/certs\/DigiCertHighAssuranceEVRootCA\.pem$/', $caInfo['verify'])) {
+                // verify => true: Guzzle trusts the system CA bundle, not a pinned file.
+                if (count($caInfo) !== 0) {
                     return false;
                 }
 
@@ -119,13 +117,11 @@ class FacebookGuzzleHttpClientTest extends AbstractTestHttpClient
                     'body' => 'foo_body',
                     'timeout' => 60,
                     'connect_timeout' => 10,
+                    'verify' => true,
                 ]);
 
-                if (count($caInfo) !== 1) {
-                    return false;
-                }
-
-                if (1 !== preg_match('/.+\/certs\/DigiCertHighAssuranceEVRootCA\.pem$/', $caInfo['verify'])) {
+                // verify => true: Guzzle trusts the system CA bundle, not a pinned file.
+                if (count($caInfo) !== 0) {
                     return false;
                 }
 
