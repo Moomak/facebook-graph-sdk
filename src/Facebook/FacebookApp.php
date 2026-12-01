@@ -107,4 +107,24 @@ class FacebookApp implements \Serializable
 
         $this->__construct($id, $secret);
     }
+
+    /**
+     * Serializes the FacebookApp entity (PHP 8.1+ replacement for Serializable).
+     *
+     * @return array
+     */
+    public function __serialize(): array
+    {
+        return [$this->id, $this->secret];
+    }
+
+    /**
+     * Unserializes data produced by __serialize().
+     *
+     * @param array $data
+     */
+    public function __unserialize(array $data): void
+    {
+        $this->__construct($data[0], $data[1]);
+    }
 }
